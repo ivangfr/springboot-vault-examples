@@ -2,9 +2,9 @@
 
 source scripts/my-functions.sh
 
-MYSQL_VERSION="9.5.0"
-VAULT_VERSION="1.21.1"
-CONSUL_VERSION="1.22.2"
+MYSQL_VERSION="9.7.4"
+VAULT_VERSION="2.2.3"
+CONSUL_VERSION="2.1.1"
 
 echo
 echo "Starting environment"

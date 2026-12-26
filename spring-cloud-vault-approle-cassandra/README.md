@@ -12,7 +12,7 @@
   - [`Spring Boot`](https://docs.spring.io/spring-boot/index.html) application that manages `books`
   - It uses [`Cassandra`](https://cassandra.apache.org/) database as storage
   - It uses [`Spring Cloud Vault`](https://cloud.spring.io/spring-cloud-vault/reference/html/)
-  - Credentials to access `Cassandra` is generated dynamically by [`Vault`](https://www.vaultproject.io)
+  - Credentials to access `Cassandra` are generated dynamically by [`Vault`](https://www.vaultproject.io)
   - **Leases are renewed but NOT rotated**
   - `AppRole` is the `Vault` authentication method used
 
@@ -60,7 +60,7 @@ Before running this example, make sure the environment is initialized (see [Init
 
 ## Using book-service
 
-You can access `book-service` Swagger website at http://localhost:9081/swagger-ui.html
+You can access the `book-service` Swagger website at http://localhost:9081/swagger-ui.html
 
 ## Useful Links & Commands
 
@@ -70,7 +70,7 @@ You can access `book-service` Swagger website at http://localhost:9081/swagger-u
 
   - Open a new terminal
     
-  - Set to `VAULT_ROOT_TOKEN` environment variable the value obtained while [initializing the environment](https://github.com/ivangfr/springboot-vault-examples#initialize-environment) described in the main README.
+  - Set the `VAULT_ROOT_TOKEN` environment variable to the value obtained while [initializing the environment](https://github.com/ivangfr/springboot-vault-examples#initialize-environment) described in the main README.
     ```bash
     VAULT_ROOT_TOKEN=...
     ```
@@ -133,7 +133,7 @@ You can access `book-service` Swagger website at http://localhost:9081/swagger-u
 
   - Open a new terminal
 
-  - Connect to `cqlsh` inside docker container and list books
+  - Connect to `cqlsh` inside the Docker container and list books
     ```bash
     docker exec -it cassandra cqlsh -ucassandra -pcassandra -k mycompany
     ```
@@ -150,7 +150,7 @@ You can access `book-service` Swagger website at http://localhost:9081/swagger-u
 
 ## Shutdown
 
-- Go to the terminal where the application is running and pressing `Ctrl+C`.
+- Go to the terminal where the application is running and press `Ctrl+C`.
 - Stop the services started using the `init-environment` script as explained in [Shutdown Environment](https://github.com/ivangfr/springboot-vault-examples#shutdown-environment) section of the main README.
 
 ## Cleanup

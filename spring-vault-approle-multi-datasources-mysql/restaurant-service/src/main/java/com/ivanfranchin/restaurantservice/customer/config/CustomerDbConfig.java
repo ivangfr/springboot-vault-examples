@@ -3,6 +3,9 @@ package com.ivanfranchin.restaurantservice.customer.config;
 import com.ivanfranchin.restaurantservice.customer.CustomerRepository;
 import com.ivanfranchin.restaurantservice.customer.model.Customer;
 import jakarta.persistence.EntityManagerFactory;
+import java.util.HashMap;
+import java.util.Map;
+import javax.sql.DataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -19,57 +22,54 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import javax.sql.DataSource;
-import java.util.HashMap;
-import java.util.Map;
-
 @Configuration
 @EnableTransactionManagement
 @EnableJpaRepositories(
-        entityManagerFactoryRef = "customerEntityManagerFactory",
-        transactionManagerRef = "customerTransactionManager",
-        basePackageClasses = CustomerRepository.class
-)
+    entityManagerFactoryRef = "customerEntityManagerFactory",
+    transactionManagerRef = "customerTransactionManager",
+    basePackageClasses = CustomerRepository.class)
 public class CustomerDbConfig {
 
-    private static final Logger log = LoggerFactory.getLogger(CustomerDbConfig.class);
+  private static final Logger log = LoggerFactory.getLogger(CustomerDbConfig.class);
 
-    private final Environment environment;
+  private final Environment environment;
 
-    public CustomerDbConfig(Environment environment) {
-        this.environment = environment;
-    }
+  public CustomerDbConfig(Environment environment) {
+    this.environment = environment;
+  }
 
-    @Primary
-    @Bean(name = "customerDataSource")
-    @ConfigurationProperties("datasource.customer")
-    DataSource dataSource() {
-        String username = environment.getProperty("datasource.customer.username");
-        log.info("==> datasource.customer.username: {}", username);
+  @Primary
+  @Bean(name = "customerDataSource")
+  @ConfigurationProperties("datasource.customer")
+  DataSource dataSource() {
+    String username = environment.getProperty("datasource.customer.username");
+    log.info("==> datasource.customer.username: {}", username);
 
-        // jdbcUrl, username and password are set implicitly in the "create" below
-        return DataSourceBuilder.create().build();
-    }
+    // jdbcUrl, username and password are set implicitly in the "create" below
+    return DataSourceBuilder.create().build();
+  }
 
-    @Primary
-    @Bean(name = "customerEntityManagerFactory")
-    LocalContainerEntityManagerFactoryBean entityManagerFactory(EntityManagerFactoryBuilder builder,
-                                                                @Qualifier("customerDataSource") DataSource dataSource) {
-        Map<String, String> properties = new HashMap<>();
-        properties.put("hibernate.hbm2ddl.auto", environment.getProperty("spring.jpa.hibernate.ddl-auto"));
-        properties.put("hibernate.show-sql", environment.getProperty("spring.jpa.show-sql"));
+  @Primary
+  @Bean(name = "customerEntityManagerFactory")
+  LocalContainerEntityManagerFactoryBean entityManagerFactory(
+      EntityManagerFactoryBuilder builder, @Qualifier("customerDataSource") DataSource dataSource) {
+    Map<String, String> properties = new HashMap<>();
+    properties.put(
+        "hibernate.hbm2ddl.auto", environment.getProperty("spring.jpa.hibernate.ddl-auto"));
+    properties.put("hibernate.show-sql", environment.getProperty("spring.jpa.show-sql"));
 
-        return builder.dataSource(dataSource)
-                .packages(Customer.class)
-                .persistenceUnit("customer")
-                .properties(properties)
-                .build();
-    }
+    return builder
+        .dataSource(dataSource)
+        .packages(Customer.class)
+        .persistenceUnit("customer")
+        .properties(properties)
+        .build();
+  }
 
-    @Primary
-    @Bean(name = "customerTransactionManager")
-    PlatformTransactionManager transactionManager(
-            @Qualifier("customerEntityManagerFactory") EntityManagerFactory entityManagerFactory) {
-        return new JpaTransactionManager(entityManagerFactory);
-    }
+  @Primary
+  @Bean(name = "customerTransactionManager")
+  PlatformTransactionManager transactionManager(
+      @Qualifier("customerEntityManagerFactory") EntityManagerFactory entityManagerFactory) {
+    return new JpaTransactionManager(entityManagerFactory);
+  }
 }

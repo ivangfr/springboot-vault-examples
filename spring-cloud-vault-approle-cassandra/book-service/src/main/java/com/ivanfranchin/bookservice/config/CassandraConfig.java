@@ -1,5 +1,7 @@
 package com.ivanfranchin.bookservice.config;
 
+import java.util.Collections;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -7,50 +9,46 @@ import org.springframework.data.cassandra.config.CqlSessionFactoryBean;
 import org.springframework.data.cassandra.core.cql.keyspace.CreateKeyspaceSpecification;
 import org.springframework.data.cassandra.core.cql.keyspace.KeyspaceOption;
 
-import java.util.Collections;
-import java.util.List;
-
 @Configuration
 public class CassandraConfig {
 
-    @Value("${spring.cassandra.local-datacenter}")
-    private String localDatacenter;
+  @Value("${spring.cassandra.local-datacenter}")
+  private String localDatacenter;
 
-    @Value("${spring.cassandra.contact-points}")
-    private String contactPoints;
+  @Value("${spring.cassandra.contact-points}")
+  private String contactPoints;
 
-    @Value("${spring.cassandra.port}")
-    private int port;
+  @Value("${spring.cassandra.port}")
+  private int port;
 
-    @Value("${spring.cassandra.keyspace-name}")
-    private String keyspaceName;
+  @Value("${spring.cassandra.keyspace-name}")
+  private String keyspaceName;
 
-    @Value("${spring.datasource.username}")
-    private String username;
+  @Value("${spring.datasource.username}")
+  private String username;
 
-    @Value("${spring.datasource.password}")
-    private String password;
+  @Value("${spring.datasource.password}")
+  private String password;
 
-    @Bean
-    CqlSessionFactoryBean session() {
-        CqlSessionFactoryBean session = new CqlSessionFactoryBean();
-        session.setContactPoints(contactPoints);
-        session.setPort(port);
-        session.setLocalDatacenter(localDatacenter);
-        session.setKeyspaceName(keyspaceName);
-        session.setKeyspaceCreations(getKeyspaceCreations());
-        session.setUsername(username);
-        session.setPassword(password);
-        return session;
-    }
+  @Bean
+  CqlSessionFactoryBean session() {
+    CqlSessionFactoryBean session = new CqlSessionFactoryBean();
+    session.setContactPoints(contactPoints);
+    session.setPort(port);
+    session.setLocalDatacenter(localDatacenter);
+    session.setKeyspaceName(keyspaceName);
+    session.setKeyspaceCreations(getKeyspaceCreations());
+    session.setUsername(username);
+    session.setPassword(password);
+    return session;
+  }
 
-
-    private List<CreateKeyspaceSpecification> getKeyspaceCreations() {
-        final CreateKeyspaceSpecification specification =
-                CreateKeyspaceSpecification.createKeyspace(keyspaceName)
-                        .ifNotExists()
-                        .with(KeyspaceOption.DURABLE_WRITES, true)
-                        .withSimpleReplication();
-        return Collections.singletonList(specification);
-    }
+  private List<CreateKeyspaceSpecification> getKeyspaceCreations() {
+    final CreateKeyspaceSpecification specification =
+        CreateKeyspaceSpecification.createKeyspace(keyspaceName)
+            .ifNotExists()
+            .with(KeyspaceOption.DURABLE_WRITES, true)
+            .withSimpleReplication();
+    return Collections.singletonList(specification);
+  }
 }

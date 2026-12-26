@@ -3,6 +3,9 @@ package com.ivanfranchin.movieservice.config;
 import com.ivanfranchin.movieservice.movie.MovieRepository;
 import com.ivanfranchin.movieservice.movie.model.Movie;
 import jakarta.persistence.EntityManagerFactory;
+import java.util.HashMap;
+import java.util.Map;
+import javax.sql.DataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -17,49 +20,47 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import javax.sql.DataSource;
-import java.util.HashMap;
-import java.util.Map;
-
 @Configuration
 @EnableTransactionManagement
 @EnableJpaRepositories(basePackageClasses = MovieRepository.class)
 public class DbConfig {
 
-    private static final Logger log = LoggerFactory.getLogger(DbConfig.class);
+  private static final Logger log = LoggerFactory.getLogger(DbConfig.class);
 
-    private final Environment environment;
+  private final Environment environment;
 
-    public DbConfig(Environment environment) {
-        this.environment = environment;
-    }
+  public DbConfig(Environment environment) {
+    this.environment = environment;
+  }
 
-    @Bean
-    @ConfigurationProperties("datasource")
-    DataSource dataSource() {
-        String username = environment.getProperty("datasource.username");
-        log.info("==> datasource.username: {}", username);
+  @Bean
+  @ConfigurationProperties("datasource")
+  DataSource dataSource() {
+    String username = environment.getProperty("datasource.username");
+    log.info("==> datasource.username: {}", username);
 
-        // jdbcUrl, username and password are set implicitly in the "create" below
-        return DataSourceBuilder.create().build();
-    }
+    // jdbcUrl, username and password are set implicitly in the "create" below
+    return DataSourceBuilder.create().build();
+  }
 
-    @Bean
-    LocalContainerEntityManagerFactoryBean entityManagerFactory(EntityManagerFactoryBuilder builder,
-                                                                DataSource dataSource) {
-        Map<String, String> properties = new HashMap<>();
-        properties.put("hibernate.hbm2ddl.auto", environment.getProperty("spring.jpa.hibernate.ddl-auto"));
-        properties.put("hibernate.show-sql", environment.getProperty("spring.jpa.show-sql"));
+  @Bean
+  LocalContainerEntityManagerFactoryBean entityManagerFactory(
+      EntityManagerFactoryBuilder builder, DataSource dataSource) {
+    Map<String, String> properties = new HashMap<>();
+    properties.put(
+        "hibernate.hbm2ddl.auto", environment.getProperty("spring.jpa.hibernate.ddl-auto"));
+    properties.put("hibernate.show-sql", environment.getProperty("spring.jpa.show-sql"));
 
-        return builder.dataSource(dataSource)
-                .packages(Movie.class)
-                .persistenceUnit("movie")
-                .properties(properties)
-                .build();
-    }
+    return builder
+        .dataSource(dataSource)
+        .packages(Movie.class)
+        .persistenceUnit("movie")
+        .properties(properties)
+        .build();
+  }
 
-    @Bean
-    PlatformTransactionManager transactionManager(EntityManagerFactory entityManagerFactory) {
-        return new JpaTransactionManager(entityManagerFactory);
-    }
+  @Bean
+  PlatformTransactionManager transactionManager(EntityManagerFactory entityManagerFactory) {
+    return new JpaTransactionManager(entityManagerFactory);
+  }
 }

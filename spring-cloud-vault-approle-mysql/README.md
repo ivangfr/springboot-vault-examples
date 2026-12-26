@@ -13,7 +13,7 @@
   - It uses [`MySQL`](https://www.mysql.com/) database as storage
   - It uses [`Spring Cloud Vault`](https://cloud.spring.io/spring-cloud-vault/reference/html/)
   - It uses [`Hikari`](https://github.com/brettwooldridge/HikariCP) JDBC connection pool
-  - Credentials to access `MySQL` is generated dynamically by [`Vault`](https://www.vaultproject.io)
+  - Credentials to access `MySQL` are generated dynamically by [`Vault`](https://www.vaultproject.io)
   - **Leases are renewed and rotated**
   - `AppRole` is the `Vault` authentication method used
 
@@ -61,7 +61,7 @@ Before running this example, make sure the environment is initialized (see [Init
 
 ## Using student-service
 
-You can access `student-service` Swagger website at http://localhost:9080/swagger-ui.html
+You can access the `student-service` Swagger website at http://localhost:9080/swagger-ui.html
 
 ## Useful Links & Commands
 
@@ -71,7 +71,7 @@ You can access `student-service` Swagger website at http://localhost:9080/swagge
 
   - Open a new terminal
     
-  - Set to `VAULT_ROOT_TOKEN` environment variable the value obtained while [initializing the environment](https://github.com/ivangfr/springboot-vault-examples#initialize-environment) described in the main README
+  - Set the `VAULT_ROOT_TOKEN` environment variable to the value obtained while [initializing the environment](https://github.com/ivangfr/springboot-vault-examples#initialize-environment) described in the main README
     ```bash
     VAULT_ROOT_TOKEN=...
     ```
@@ -134,7 +134,7 @@ You can access `student-service` Swagger website at http://localhost:9080/swagge
 
   - Open a new terminal
 
-  - Connect to `MySQL monitor` inside docker container
+  - Connect to `MySQL monitor` inside the Docker container
     ```bash
     docker exec -it -e MYSQL_PWD=secret mysql mysql -uroot
     ```
@@ -172,7 +172,7 @@ You can access `student-service` Swagger website at http://localhost:9080/swagge
 
 ## Shutdown
 
-- Go to the terminal where the application is running and pressing `Ctrl+C`.
+- Go to the terminal where the application is running and press `Ctrl+C`.
 - Stop the services started using the `init-environment` script as explained in [Shutdown Environment](https://github.com/ivangfr/springboot-vault-examples#shutdown-environment) section of the main README.
 
 ## Cleanup

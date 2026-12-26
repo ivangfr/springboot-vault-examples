@@ -11,32 +11,31 @@ import jakarta.persistence.Table;
 @Table(name = "movies")
 public class Movie {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    private String title;
+  private String title;
 
-    public Movie() {
-    }
+  public Movie() {}
 
-    public Movie(String title) {
-        this.title = title;
-    }
+  public Movie(String title) {
+    this.title = title;
+  }
 
-    public Long getId() {
-        return id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public String getTitle() {
-        return title;
-    }
+  public String getTitle() {
+    return title;
+  }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+  public void setTitle(String title) {
+    this.title = title;
+  }
 
-    public static Movie from(CreateMovieRequest createMovieRequest) {
-        return new Movie(createMovieRequest.title());
-    }
+  public static Movie from(CreateMovieRequest createMovieRequest) {
+    return new Movie(createMovieRequest.title());
+  }
 }

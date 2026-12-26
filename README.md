@@ -25,12 +25,12 @@ To address this issue, we have developed solutions for applications using `Sprin
 
 ## Examples
 
-| Example                                                                                                                                                                                  | Diagram                                                                             |
-|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| [spring-cloud-vault-approle-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-cloud-vault-approle-mysql) **(with lease rotation)**                          | ![project-diagram](documentation/spring-cloud-vault-approle-mysql.png)             |
-| [spring-cloud-vault-approle-cassandra](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-cloud-vault-approle-cassandra)                                            | ![project-diagram](documentation/spring-cloud-vault-approle-cassandra.png)         |
-| [spring-vault-approle-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-vault-approle-mysql) **(with lease rotation)**                                      | ![project-diagram](documentation/spring-vault-approle-mysql.png)                   |
-| [spring-vault-approle-multi-datasources-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-vault-approle-multi-datasources-mysql) **(with lease rotation)**  | ![project-diagram](documentation/spring-vault-approle-multi-datasources-mysql.png) |
+| Example| Diagram|
+|---|---|
+| [spring-cloud-vault-approle-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-cloud-vault-approle-mysql) **(with lease rotation)**| ![project-diagram](documentation/spring-cloud-vault-approle-mysql.png)|
+| [spring-cloud-vault-approle-cassandra](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-cloud-vault-approle-cassandra)| ![project-diagram](documentation/spring-cloud-vault-approle-cassandra.png)|
+| [spring-vault-approle-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-vault-approle-mysql) **(with lease rotation)**| ![project-diagram](documentation/spring-vault-approle-mysql.png)|
+| [spring-vault-approle-multi-datasources-mysql](https://github.com/ivangfr/springboot-vault-examples/tree/master/spring-vault-approle-multi-datasources-mysql) **(with lease rotation)**| ![project-diagram](documentation/spring-vault-approle-multi-datasources-mysql.png) |
 
 ## Prerequisites
 
@@ -48,7 +48,28 @@ This script will:
 - start `Consul`, `Vault`, `MySQL`, and `Cassandra` Docker containers.
 - unseal `Vault` and enable `AppRole` in it.
 - set up Database `roles` and `policies` in `Vault` for the applications so that they can access their databases using dynamically generated credentials.
-- set up `KV Secrets` in `Vault` for the application.
+- set up `KV Secrets` in `Vault` for the applications.
+
+## Running Tests
+
+In a terminal, make sure you are in the `springboot-vault-examples` root folder, and run the following command:
+```bash
+./mvnw clean test
+```
+
+## Code Formatting
+
+- To check that the source code follows the formatting rules, run:
+
+  ```bash
+  ./mvnw spotless:check
+  ```
+
+- To fix formatting violations, run:
+
+  ```bash
+  ./mvnw spotless:apply
+  ```
 
 ## Shutdown Environment
 

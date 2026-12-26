@@ -12,45 +12,44 @@ import jakarta.persistence.Table;
 @Table(name = "customers")
 public class Customer {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @Column(nullable = false)
-    private String name;
+  @Column(nullable = false)
+  private String name;
 
-    @Column(nullable = false)
-    private String email;
+  @Column(nullable = false)
+  private String email;
 
-    public Long getId() {
-        return id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public Customer() {
-    }
+  public Customer() {}
 
-    public Customer(String name, String email) {
-        this.name = name;
-        this.email = email;
-    }
+  public Customer(String name, String email) {
+    this.name = name;
+    this.email = email;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  public void setName(String name) {
+    this.name = name;
+  }
 
-    public String getEmail() {
-        return email;
-    }
+  public String getEmail() {
+    return email;
+  }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
+  public void setEmail(String email) {
+    this.email = email;
+  }
 
-    public static Customer from(CreateCustomerRequest createCustomerRequest) {
-        return new Customer(createCustomerRequest.name(), createCustomerRequest.email());
-    }
+  public static Customer from(CreateCustomerRequest createCustomerRequest) {
+    return new Customer(createCustomerRequest.name(), createCustomerRequest.email());
+  }
 }
