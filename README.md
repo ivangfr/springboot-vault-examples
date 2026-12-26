@@ -85,6 +85,10 @@ To remove all Docker images created by this project, go to a terminal and, insid
 ./remove-docker-images.sh all
 ```
 
+## How to optimize PNG screenshots in documentation folder
+
+\[**Medium**\]: [**How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**](https://medium.com/itnext/how-i-reduce-gif-and-screenshot-sizes-for-my-technical-articles-on-macos-7fea331afc68)
+
 ## Support
 
 If you find this useful, consider buying me a coffee:

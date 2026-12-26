@@ -1,4 +1,8 @@
 spring:
+  application:
+    name: student-service
+  config:
+    import: optional:vault://
   jpa:
     hibernate:
       ddl-auto: update
@@ -6,6 +10,18 @@ spring:
   datasource:
     url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/exampledb?characterEncoding=UTF-8&serverTimezone=UTC
   cloud:
+    vault:
+      authentication: APPROLE
+      app-role:
+        role-id: student-service-role-id
+      scheme: http
+      host: ${VAULT_HOST:localhost}
+      port: ${VAULT_PORT:8200}
+      kv:
+        enabled: true
+      database:
+        enabled: true
+        role: student-role
     consul:
       host: ${CONSUL_HOST:localhost}
       port: ${CONSUL_PORT:8500}

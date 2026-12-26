@@ -18,7 +18,7 @@ app:
   vault-kv-secret-path: secret/movie-service
 
 vault:
-  uri: http://${VAULT_HOST:localhost}:${VAULT_POST:8200}
+  uri: http://${VAULT_HOST:localhost}:${VAULT_PORT:8200}
   app-role:
     role-id: movie-service-role-id
 
