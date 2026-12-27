@@ -7,6 +7,7 @@ import org.springframework.vault.annotation.VaultPropertySource.Renewal;
 import org.springframework.vault.authentication.AppRoleAuthentication;
 import org.springframework.vault.authentication.AppRoleAuthenticationOptions;
 import org.springframework.vault.authentication.ClientAuthentication;
+import org.springframework.vault.client.VaultClient;
 import org.springframework.vault.client.VaultEndpoint;
 import org.springframework.vault.config.AbstractVaultConfiguration;
 
@@ -40,6 +41,6 @@ public class VaultConfig extends AbstractVaultConfiguration {
             .roleId(AppRoleAuthenticationOptions.RoleId.provided(roleId))
             .build();
 
-    return new AppRoleAuthentication(options, restOperations());
+    return new AppRoleAuthentication(options, VaultClient.create(vaultEndpoint()));
   }
 }

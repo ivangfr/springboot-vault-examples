@@ -52,10 +52,33 @@ This script will:
 
 ## Running Tests
 
-In a terminal, make sure you are in the `springboot-vault-examples` root folder, and run the following command:
-```bash
-./mvnw clean test
-```
+- In a terminal, make sure you are inside the `springboot-vault-examples` root folder.
+- Run the following commands to execute the tests for each module:
+
+  - **book-service**
+    ```bash
+    ./mvnw clean test --projects :book-service
+    ```
+
+  - **student-service**
+    ```bash
+    ./mvnw clean test --projects :student-service
+    ```
+
+  - **movie-service**
+    ```bash
+    ./mvnw clean test --projects :movie-service
+    ```
+
+  - **restaurant-service**
+    ```bash
+    ./mvnw clean test --projects :restaurant-service
+    ```
+
+- Alternatively, to run all tests at once:
+  ```bash
+  ./mvnw clean test
+  ```
 
 ## Code Formatting
 
